@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Study Master Quiz</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:12px;
+width:450px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.option{
+display:block;
+background:#f1f1f1;
+margin:10px;
+padding:10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#e0e0e0;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+font-size:16px;
+border:none;
+background:#4CAF50;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="quizBox">
+
+<h1>📚 Study Master Quiz</h1>
+
+<div id="progress"></div>
+
+<h3 id="question"></h3>
+
+<label class="option">
+<input type="radio" name="answer" value="0">
+<span id="opt0"></span>
+</label>
+
+<label class="option">
+<input type="radio" name="answer" value="1">
+<span id="opt1"></span>
+</label>
+
+<label class="option">
+<input type="radio" name="answer" value="2">
+<span id="opt2"></span>
+</label>
+
+<label class="option">
+<input type="radio" name="answer" value="3">
+<span id="opt3"></span>
+</label>
+
+<button onclick="nextQuestion()">Next Question</button>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+question:"What does HTML stand for?",
+options:["Hyper Text Markup Language","Home Tool Markup Language","Hyperlinks Text Mark Language","Hyper Tool Multi Language"],
+answer:0
+},
+
+{
+question:"Which language makes websites interactive?",
+options:["HTML","CSS","JavaScript","Python"],
+answer:2
+},
+
+{
+question:"Which tag creates the largest heading?",
+options:["<h6>","<h1>","<head>","<title>"],
+answer:1
+},
+
+{
+question:"What does CSS control?",
+options:["Database","Design and layout","Server","AI"],
+answer:1
+},
+
+{
+question:"Which company created JavaScript?",
+options:["Microsoft","Netscape","Google","IBM"],
+answer:1
+},
+
+{
+question:"Which is used to store website data?",
+options:["Database","Keyboard","Monitor","Printer"],
+answer:0
+}
+
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+
+document.getElementById("progress").innerText =
+"Question " + (current+1) + " of " + quiz.length;
+
+document.getElementById("question").innerText =
+quiz[current].question;
+
+for(let i=0;i<4;i++){
+document.getElementById("opt"+i).innerText =
+quiz[current].options[i];
+}
+
+}
+
+function nextQuestion(){
+
+let answers = document.getElementsByName("answer");
+let selected = -1;
+
+for(let i=0;i<answers.length;i++){
+if(answers[i].checked){
+selected = answers[i].value;
+}
+}
+
+if(selected == quiz[current].answer){
+score++;
+}
+
+current++;
+
+answers.forEach(a => a.checked=false);
+
+if(current < quiz.length){
+
+loadQuestion();
+
+}else{
+
+document.getElementById("quizBox").innerHTML =
+"<h1>🎉 Quiz Finished</h1>" +
+"<h2>Your Score: "+score+" / "+quiz.length+"</h2>" +
+"<button onclick='restartQuiz()'>Try Again</button>";
+
+}
+
+}
+
+function restartQuiz(){
+
+current = 0;
+score = 0;
+
+location.reload();
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
